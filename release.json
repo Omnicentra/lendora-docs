@@ -1,10 +1,11 @@
 {
-  "product_sha": "327fe26741f2d1edaa9dd5f9e979e02b57de8e3b",
+  "product_sha": "6d99c9f1c595215a0ea7104a6cdef3c14e92ae29",
   "source_dirty": false,
   "api_version": "1.0.0",
   "contract_sha256": "a5e4e24d5c6588b731abfea27415d2f712ecde394664a65804b530f21eea5d5f",
   "files": {
     ".github/workflows/validate.yml": "1174f77cff61803c44d73d74f80b96f2c78aede0a43d68167b4706533e124bff",
+    ".mintignore": "21de1f7dc9bf9d86892580c320727c780970b07dce71261544ac16a9a802e02c",
     ".scripts/validate.mjs": "09de8224a23e55af798828192340ada8a798d9137ef4caeb09b69bb83f0a539b",
     "docs.json": "f27d86d7ae9a290b80c2c7be88e8f13c6172b89701fee2b589c071360a15e800",
     "examples/requests.json": "d9736a427d2738ae4a21c8caa4ab5197f4a7140ba09ebe40dc683efd28d0f65b",
