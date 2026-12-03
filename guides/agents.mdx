@@ -1,0 +1,14 @@
+---
+title: Agent families
+description: Understand the API boundary for Lendora's four agent families.
+---
+This documentation is organised to accommodate four agent families. Availability is controlled by the published API contract, credential scopes and workspace policy.
+
+| Family | This sandbox API release |
+| --- | --- |
+| Follow-up Agents — Dora voice, SMS and email | No communication or follow-up execution endpoint is enabled. |
+| Document Agents | Document intake, requirements, job status and results resources are implemented. Provider execution requires configured, verified scanning, parsing, model access and budgets. |
+| Case Packaging Agents | No packaging execution endpoint is enabled. |
+| Submission Agents | No lender submission endpoint is enabled. |
+
+A document job does not grant permission to contact a borrower, prepare an approved package or submit an application. Future endpoint releases will appear in the authoritative OpenAPI contract and [changelog](/guides/changelog) after verification.

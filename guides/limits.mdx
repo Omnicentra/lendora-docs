@@ -1,0 +1,10 @@
+---
+title: Usage and limits
+---
+Workspace uploads also have a hard stored-byte cap (50 MiB by default); exhausted storage is held before receipt and cannot be bypassed by creating another credential.
+
+Each credential is limited to 60 requests per minute. Workspace daily request/job counts, reserved spend and concurrent execution are configured by its owner. `GET /usage` with `usage:read` returns current usage and limits.
+
+Document jobs require an explicit operator-verified ceiling in integer micro USD before reserving capacity atomically. Reservations remain charged conservatively for uncertain attempts; they are not settled provider invoices. No key can raise its own limits or enable overages. A job has bounded processing steps and infrastructure retries. Uploaded files are at most 2 MiB, and PDF processing is capped by the existing pipeline at 100 pages.
+
+HTTP 429 includes `Retry-After: 60`. A daily job or spend limit may remain held after the minute resets; inspect its error code and workspace usage. Workspace suspension stops new activity and pending execution. The initial limits are sandbox controls, not an advertised throughput SLA.

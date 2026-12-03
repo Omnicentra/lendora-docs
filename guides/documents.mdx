@@ -1,0 +1,17 @@
+---
+title: Upload documents
+---
+Upload one benign PDF, PNG, JPEG, UTF-8 text or CSV file, up to 2 MiB, to an existing case. Multipart requests accept the `file` part only.
+
+```bash
+curl "$LENDORA_API_URL/cases/$CASE_ID/documents" \
+  -H "Authorization: Bearer $LENDORA_API_KEY" \
+  -H 'Idempotency-Key: quickstart-document-001' \
+  -F 'file=@synthetic-accounts.txt;type=text/plain'
+```
+
+HTTP 202 returns `document_id`, `sha256` and state `quarantined`. Compare `sha256` with the local original bytes. Receipt does not mean scanned, extracted, validated or broker-approved. Original bytes remain in quarantine until the scanner permits processing.
+
+List case documents and requirements with `GET /cases/{id}/documents` and `GET /cases/{id}/requirements`. The initial requirements use Lendora's compatibility checklist; they do not certify complete lender-specific requirements. This release has no public document-download operation, and it does not make quarantined bytes accessible.
+
+Request [a document job](/guides/jobs) explicitly after upload.

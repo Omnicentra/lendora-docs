@@ -1,0 +1,14 @@
+---
+title: Connect your application
+description: Build a recoverable case and document integration.
+---
+1. Create an expiring server-side credential with the smallest required scopes.
+2. Map your applicant, business and application to the [canonical resources](/guides/cases). Keep source IDs stable and record each returned Lendora ID.
+3. Register a [signed webhook receiver](/guides/webhooks) before sending documents. Persist verified event IDs before acknowledging receipt.
+4. Transfer [document bytes](/guides/documents) and compare the returned SHA256 hash with your original file.
+5. Request a [processing job](/guides/jobs) only when the sandbox operator has enabled verified provider configuration and a cost ceiling. Preserve held and unknown outcomes for reconciliation.
+6. Retrieve persisted results after completion. Display evidence and review reasons without treating them as lending approval.
+
+Use idempotency for mutations and retain operation IDs in your integration's audit trail. Retry transient failures within a bounded policy; investigate permanent errors rather than repeatedly creating replacements. Keep integration-owned declared fields separate from Lendora verification and broker decisions.
+
+The independently hosted reference brokerage exercises this resource model through HTTP requests and signed callbacks. Its application and database are separate from Lendora. Real scanner/parser/model completion is accepted only after actual provider receipts have been verified.

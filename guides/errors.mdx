@@ -1,0 +1,8 @@
+---
+title: Errors and pagination
+---
+Errors use `application/problem+json` with `type`, `title`, `status`, `code` and `request_id`. Preserve the request ID for support; do not include tokens or document contents in a support report.
+
+401 means missing, expired, revoked or invalid credentials. 403 means insufficient scope. 404 covers missing or invisible resources. 409 means conflicting idempotency/external record or ineligible cancellation/replay. 412 means stale version; PATCH requires `If-Match: "<version>"`, with 428 if absent. 413 is the upload/body limit, 422 an invalid request, 429 a rate/job/spend limit, and 503 a missing service/cost binding. Do not blindly retry writes after an uncertain response; reuse the same idempotency key.
+
+List collections use `limit` (1–100, default 25), `after` (last opaque UUID cursor) and return `data` and `next_cursor`. Continue using the returned cursor with the same resource and credential; do not infer chronology from UUID order. Only documented filters are supported. Permission filtering precedes returned records.

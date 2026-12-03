@@ -1,0 +1,20 @@
+---
+title: Process a document
+---
+```bash
+curl "$LENDORA_API_URL/documents/$DOCUMENT_ID/processing-jobs" \
+  -H "Authorization: Bearer $LENDORA_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: quickstart-processing-001' \
+  -d '{"document_version":1}'
+```
+
+Provider execution is currently awaiting operator configuration and live acceptance. A missing cost policy returns HTTP 503; it must not be reported as a successful job.
+
+When processing is enabled, the response is HTTP 202 with job `id` and `status`. Poll `GET /jobs/{id}` sparingly, or subscribe to completion webhooks. Retrieve permitted extracted evidence using `GET /jobs/{id}/results` with both agent-read and document-read scopes.
+
+States are queued, running, succeeded, failed, paused, cancelled and unknown. Success means the processing pipeline persisted source-linked candidates, potentially with review reasons. It does not confer document authenticity or human approval. Setup failures are real failures, not successful empty results.
+
+Queued jobs can be cancelled through `POST /jobs/{id}/cancellations` with an idempotency key. Claimed or completed work cannot be undone. Credentials and suspension are rechecked by workers. Interrupted stages resume from stored scan/parser/extraction checkpoints; uncertain parser submissions and exhausted workers require operator reconciliation.
+
+The API does not yet expose Dora, packaging or submission operations.

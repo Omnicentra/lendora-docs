@@ -1,0 +1,8 @@
+{
+  "create_cases": {"title":"Example Engineering","requested_finance":{"amount":"50000.00","currency":"GBP"},"source_reference":{"namespace":"quickstart","external_id":"application-001"}},
+  "create_borrowers": {"given_name":"Example","family_name":"Applicant"},
+  "create_businesses": {"legal_name":"Example Engineering Ltd"},
+  "create_relationship": {"party_id":"00000000-0000-4000-8000-000000000001","role":"borrower"},
+  "process_document": {"document_version":1},
+  "create_subscription": {"url":"https://example.com/webhooks/lendora","event_types":["document.received","document.processing.completed"]}
+}

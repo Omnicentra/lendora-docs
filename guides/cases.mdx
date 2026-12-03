@@ -1,0 +1,13 @@
+---
+title: Cases and parties
+description: Create a case and attach its borrower and business.
+---
+A case represents a finance application. Borrowers and businesses are separate resources. Case relationships identify how each party participates.
+
+Create a borrower with `POST /borrowers` using `given_name` and `family_name`. Create a business with `POST /businesses` using `legal_name`. Use a different `Idempotency-Key` for each operation.
+
+Create the case with `POST /cases`, then attach each returned party ID with `POST /cases/{id}/relationships`. The supported roles are defined in the API reference. Use `borrower` for the applicant and `borrowing_business` for the business seeking finance. Parties must belong to the credential's workspace.
+
+Use `source_reference.namespace` and `source_reference.external_id` to preserve your application's identity across retries. A repeated source reference resolves to its existing resource. Keep these identifiers stable.
+
+Reads return a `version`. Case updates require `If-Match` with that version and a fresh idempotency key. Handle HTTP 412 by reading the latest case before reconciling your declared fields. Borrower and business updates are not enabled in this release.

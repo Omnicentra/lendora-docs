@@ -1,0 +1,10 @@
+---
+title: Authentication
+---
+A workspace owner or administrator enrols the isolated sandbox workspace and creates a credential in **Settings → Developers**. Choose the minimum scopes and an expiry up to 90 days. Copy the secret when it appears; the settings page will not show it again.
+
+Pass `Authorization: Bearer <sandbox-key>` with every API request. Keys begin `ld_test_`. Never put keys in URLs, client-side code, screenshots or a shared documentation configuration.
+
+For the complete quickstart select cases read/write, borrowers read/write, businesses read/write, documents read/write, requirements read, agents request/read, webhooks manage and usage read. The processing operation accepts document jobs only. An API key grants no broker approval or communication authority.
+
+Rotation issues a replacement on the same integration identity. Verify it, then revoke the previous credential. Pending jobs and webhook subscriptions bound to a revoked or expired credential stop. Create replacement subscriptions if their authorising key was revoked.
