@@ -1,37 +1,9 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
-> If you can run shell commands, run `mint instructions` before any Mintlify task. It prints current guidance for this CLI version. Check it before:
-> - building automations, CI, or scripts for these docs (Mintlify has built-in automations, Autopilot, and CI checks)
-> - changing who can read the docs, publishing, custom domains, or AI and agent features (MCP, llms.txt, skill.md, assistant)
->
-> If `mint` is not installed or says "Unknown command", run `npx mint@latest instructions`.
-> For broader Mintlify product knowledge, install the Mintlify skill: `npx skills add https://mintlify.com/docs`
+# Lendora documentation instructions
 
-# Documentation project instructions
+Follow active voice, sentence case headings and concise explanations. Use "workspace", "case", "borrower", "business", "document", "job" and "broker review" consistently with the public contract.
 
-## About this project
+The product repository is authoritative for OpenAPI and generated guides. Update the product source and regenerate the public bundle instead of editing generated release files here. Preserve `release.json` provenance and CI validation. Never add internal architecture, service credentials, customer data or production access details.
 
-- This is a documentation site built on [Mintlify](https://mintlify.com)
-- Pages are MDX files with YAML frontmatter
-- Configuration lives in `docs.json`
-- Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP
-- Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to query information about using Mintlify via MCP
+Run `mint instructions <topic>` before Mintlify configuration or publishing work. If unavailable, record the tooling limitation and consult current official documentation. Keep the Free plan. Do not purchase subscriptions, modify DNS, merge or publish without the task's authorisation. Prepare pull requests for review.
 
-## Terminology
-
-{/* Add product-specific terms and preferred usage */}
-{/* Example: Use "workspace" not "project", "member" not "user" */}
-
-## Style preferences
-
-{/* Add any project-specific style rules below */}
-
-- Use active voice and second person ("you")
-- Keep sentences concise — one idea per sentence
-- Use sentence case for headings
-- Bold for UI elements: Click **Settings**
-- Code formatting for file names, commands, paths, and code references
-
-## Content boundaries
-
-{/* Define what should and shouldn't be documented */}
-{/* Example: Don't document internal admin features */}
+Sandbox implementation, hosted verification and production availability are separate claims. Do not claim real document execution from fixtures, build status or API resource checks. Keep deployment protection secrets out of documentation and playground configuration.

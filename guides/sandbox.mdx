@@ -1,0 +1,10 @@
+---
+title: Sandbox access
+---
+This sandbox uses separate database identities, encryption keys, credentials and webhook signing secrets. It contains synthetic records, not copies of production borrowers.
+
+An owner must configure the workspace's daily request/job/spend limits before issuing credentials. Actual document processing additionally requires an authorised malware scanner, Reducto parser, AI model binding, and an operator-verified processing cost ceiling. Missing configuration produces a held or failed job; it never fabricates an extraction.
+
+The intended sandbox hostname is shown first in the API playground. During isolated acceptance use the assigned sandbox deployment URL supplied by the operator. No production API is enabled by these docs.
+
+Do not use real borrower files or phone/email destinations. This release exposes no communication or lender-submission operation. Contact the sandbox owner to suspend access or arrange fixture cleanup. No customer residency or retention commitment is made by sandbox availability.

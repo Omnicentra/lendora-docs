@@ -1,0 +1,22 @@
+---
+title: Signed webhooks
+---
+Create `/webhook-subscriptions` with an HTTPS `url` and selected `event_types`, using `webhooks:manage` and an idempotency key. The response reveals a signing secret. Keep it in your receiver's secret store.
+
+Events include case created/updated, document received/processing completed/processing failed and agent job completed/failed. Payloads contain unique `id`, `type`, `schema_version`, `occurred_at`, `resource_id` and minimal `data`. Fetch sensitive results through the authenticated API.
+
+Verification uses raw bytes. The signed value is `<Lendora-Timestamp>.<raw body>` and the `Lendora-Signature` is its HMAC-SHA256 hex digest. Validate the timestamp within five minutes, select the secret by `Lendora-Key-Id`, compare in constant time, and verify `Lendora-Event-Id` equals the signed payload ID.
+
+```js
+import { createHmac, timingSafeEqual } from 'node:crypto';
+export function verify(rawBody, secret, timestamp, signature) {
+  if (!/^\d{10}$/.test(timestamp) || Math.abs(Date.now()/1000 - Number(timestamp)) > 300) return false;
+  const expected = Buffer.from(createHmac('sha256', secret).update(`${timestamp}.`).update(rawBody).digest('hex'));
+  const supplied = Buffer.from(signature || '');
+  return expected.length === supplied.length && timingSafeEqual(expected, supplied);
+}
+```
+
+Persist the event ID uniquely before returning 2xx. Repeated deliveries have the same event ID; do not duplicate activity. Delivery is at least once and unordered. Reconcile current resource state rather than assuming arrival order.
+
+Deliveries have bounded retries (up to six), attempt receipts and dead-letter status. Inspect `/webhook-subscriptions/{id}/deliveries`; replay only dead-letter/unknown deliveries with `/webhook-deliveries/{id}/replays` and a new idempotency key, up to three manual replays. Revoked/expired credentials or suspended integrations stop deliveries. Private/internal destinations, IP literals and redirects are not supported.

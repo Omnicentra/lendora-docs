@@ -1,0 +1,18 @@
+---
+title: First case
+---
+Set `LENDORA_API_URL` to the assigned isolated sandbox HTTPS origin plus `/v1`, and `LENDORA_API_KEY` to your expiring test credential. Use the sandbox server shown in the API reference. Hosted access is limited to authorised developers while deployment protection remains enabled; no infrastructure access secret belongs in a playground request.
+
+```bash
+curl "$LENDORA_API_URL/cases" \
+  -H "Authorization: Bearer $LENDORA_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: quickstart-case-001' \
+  -d '{"title":"Example Engineering","requested_finance":{"amount":"50000.00","currency":"GBP"},"source_reference":{"namespace":"quickstart","external_id":"application-001"}}'
+```
+
+The response is HTTP 201 with an `id`, `version`, title and creation time. Repeating this exact request/key returns the same case. Store the case ID.
+
+Create `/borrowers` with `given_name` and `family_name`, and `/businesses` with `legal_name`, each with its own idempotency key. Attach each returned party ID using `POST /cases/{id}/relationships` with `{ "party_id": "<uuid>", "role": "borrower" }` or role `borrowing_business`. All parties must be in the credential's workspace.
+
+Then [upload a document](/guides/documents). Use synthetic test data only.

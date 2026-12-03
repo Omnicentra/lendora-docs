@@ -1,0 +1,13 @@
+---
+title: Security and permissions
+description: Restrict credentials and preserve human review.
+---
+Keep API credentials in your server's secret store. Never embed them in a browser bundle, public repository, documentation example or shared URL. Use separate expiring credentials for each integration and environment.
+
+Each credential is bound to one workspace and an integration principal. Request only the scopes your integration uses. A resource identifier from another workspace does not grant access. Credential expiry, revocation and workspace suspension are checked again before queued work executes.
+
+Uploaded documents remain quarantined until scanning permits processing. Upload metadata does not grant access to original bytes. Extracted values are source-linked candidates and may contain review reasons. An API write cannot confer a broker's approval or bypass document review.
+
+Webhook destinations must be public HTTPS endpoints. Private, loopback, link-local and metadata addresses are rejected, including unsafe DNS results. Redirects are not followed. Verify the timestamp, signature, key identifier and event identifier before persisting a callback.
+
+The sandbox currently requires authorised developer access through its hosting protection. Infrastructure access secrets are never documentation inputs and are never included in the playground. Playground configuration alone does not grant access to a protected deployment.
