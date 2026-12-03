@@ -1,5 +1,5 @@
 {
-  "product_sha": "013a6e7ff871c54fe5989474fde57c67f9590f12",
+  "product_sha": "c037aab9c079e6dd4ace7830c587236b488dd7da",
   "source_dirty": false,
   "api_version": "1.0.0",
   "contract_sha256": "a5e4e24d5c6588b731abfea27415d2f712ecde394664a65804b530f21eea5d5f",
@@ -18,7 +18,7 @@
     "guides/idempotency.mdx": "152623cd3b31be61af66e8a2699670222add3c353ff30a86e9b8e95c98a411f2",
     "guides/integration.mdx": "800001957f7f96bd1de3260580512c3bb014834f4645ceceb001b34aed306e29",
     "guides/jobs.mdx": "bedfa986a8e30a948ad93516ef78d2ff648a3a383413e3aed7ad93a225bbcea5",
-    "guides/limits.mdx": "16be5796624370665d6af8df5c3c6e597347a2e281a1643b9989ec0e4ed23d6a",
+    "guides/limits.mdx": "867d805db208088c0eb1c5c14f1d8a3ddc3c307b964c17a57be151219a761b21",
     "guides/quickstart.mdx": "7508a5ab2fbb5f886ad6f8eff0d2cfc7c647a43ea6cbe5b6158e317c5eb4861a",
     "guides/release-review.mdx": "7e48328508e6334fa30bfa4996e043e654120a39b1ce526aedb7090bb355af89",
     "guides/sandbox.mdx": "c1aef2673e30f3ba44a9d39d8c8776e0df79222bea6db46601011a09db5a4607",
